@@ -24,24 +24,25 @@ const highlights = [
 export default function About() {
   return (
     <Section id="about">
-      <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div>
-          <SectionHeading
-            index="01"
-            label="About"
-            title="Turning ideas into polished, real-world software."
-          />
-          <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground md:text-[1.05rem]">
-            {paragraphs.map((text, i) => (
-              <Reveal key={i} delay={i * 0.05}>
-                <p className="text-pretty">{text}</p>
-              </Reveal>
-            ))}
-          </div>
+      {/* The heading sits outside the grid so it gets the full measure and
+          doesn't hyphenate across three lines in a narrow column. */}
+      <SectionHeading
+        index="01"
+        label="About"
+        title="Turning ideas into polished, real-world software."
+      />
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        <div className="space-y-5 text-base leading-[1.55] text-muted-foreground md:text-lg md:leading-[1.5]">
+          {paragraphs.map((text, i) => (
+            <p key={i} className="text-pretty">
+              {text}
+            </p>
+          ))}
         </div>
 
-        <Reveal delay={0.1} className="lg:pt-2">
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-7">
+        <Reveal delay={0.1}>
+          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
             <h3 className="eyebrow mb-5">At a glance</h3>
             <dl className="divide-y divide-border">
               {highlights.map(({ label, value }) => (
@@ -49,7 +50,7 @@ export default function About() {
                   key={label}
                   className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0"
                 >
-                  <dt className="font-mono text-xs uppercase tracking-wider text-brand-strong">
+                  <dt className="text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">
                     {label}
                   </dt>
                   <dd className="text-pretty text-sm text-foreground/90">

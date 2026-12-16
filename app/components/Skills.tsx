@@ -111,10 +111,10 @@ export default function Skills() {
       <div className="mt-12 space-y-6">
         {skillCategories.map((category, index) => (
           <Reveal key={category.title} delay={index * 0.08}>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-7">
+            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="eyebrow">{category.title}</h3>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
                   {category.items.length.toString().padStart(2, "0")}
                 </span>
               </div>
@@ -122,7 +122,7 @@ export default function Skills() {
                 {category.items.map(({ label, short }) => (
                   <div
                     key={label}
-                    className="group flex items-center gap-2.5 rounded-xl border border-border bg-background px-3 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-soft"
+                    className="flex items-center gap-2.5 rounded-lg bg-secondary px-3 py-2"
                   >
                     <span className="flex h-7 w-7 items-center justify-center">
                       <Image
@@ -130,7 +130,7 @@ export default function Skills() {
                         alt={label}
                         width={24}
                         height={24}
-                        className="h-6 w-6 object-contain"
+                        className="h-6 w-6 object-contain opacity-80 grayscale"
                         draggable={false}
                       />
                     </span>

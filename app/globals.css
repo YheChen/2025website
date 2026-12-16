@@ -4,8 +4,11 @@
 
 @layer base {
   :root {
-    /* Neutral surfaces */
-    --background: 0 0% 100%;
+    color-scheme: light;
+
+    /* Neutral surfaces. The page sits just off pure white so a card reads as
+       a surface rather than dissolving into the background. */
+    --background: 220 20% 98%;
     --foreground: 220 20% 9%;
     --card: 0 0% 100%;
     --card-foreground: 220 20% 9%;
@@ -26,8 +29,8 @@
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 14% 91%;
-    --input: 220 14% 89%;
+    --border: 220 13% 89%;
+    --input: 220 13% 57%;
     --ring: 243 75% 59%;
 
     /* Brand accent (indigo), used sparingly for emphasis */
@@ -42,7 +45,13 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
 
-    --radius: 0.85rem;
+    --radius: 0.75rem;
+
+    /* Shadows are inked from a fixed dark, never from --foreground, so dark
+       mode cannot paint a light halo under every card. */
+    --shadow-color: 220 40% 15%;
+    --success: 160 84% 30%;
+    --logo-surface: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -55,9 +64,11 @@
   }
 
   .dark {
+    color-scheme: dark;
+
     --background: 224 24% 6%;
     --foreground: 220 16% 96%;
-    --card: 224 20% 9%;
+    --card: 224 18% 13%;
     --card-foreground: 220 16% 96%;
     --popover: 224 22% 8%;
     --popover-foreground: 220 16% 96%;
@@ -65,7 +76,7 @@
     --primary: 220 14% 96%;
     --primary-foreground: 224 24% 8%;
 
-    --secondary: 222 16% 16%;
+    --secondary: 222 14% 20%;
     --secondary-foreground: 220 16% 96%;
     --muted: 222 16% 15%;
     --muted-foreground: 220 11% 64%;
@@ -75,14 +86,18 @@
     --destructive: 0 62% 47%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 14% 18%;
-    --input: 220 14% 20%;
-    --ring: 245 90% 72%;
+    --border: 220 12% 24%;
+    --input: 220 10% 44%;
+    --ring: 245 62% 72%;
 
-    --brand: 245 90% 72%;
+    --brand: 245 62% 72%;
     --brand-foreground: 224 30% 8%;
     --brand-muted: 244 40% 18%;
-    --brand-strong: 245 90% 76%;
+    --brand-strong: 245 62% 78%;
+
+    --shadow-color: 224 60% 2%;
+    --success: 160 55% 55%;
+    --logo-surface: 0 0% 76%;
 
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -113,9 +128,8 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
+    font-feature-settings: "ss01" 1;
     font-variation-settings: normal;
-    text-rendering: optimizeLegibility;
   }
 
   /* Headings get balanced wrapping */
@@ -160,6 +174,8 @@
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
+      transition-delay: 0s !important;
+      animation-delay: 0s !important;
     }
   }
 }
@@ -174,66 +190,11 @@
 
   /* Eyebrow / section label */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground;
+    @apply inline-flex items-center gap-2 text-sm font-medium text-muted-foreground;
   }
 
-  /* Subtle dotted grid background */
-  .bg-grid {
-    background-image: radial-gradient(
-      hsl(var(--foreground) / 0.05) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
-  }
-
-  /* Faint line grid */
-  .bg-lines {
-    background-image: linear-gradient(
-        to right,
-        hsl(var(--border) / 0.5) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  /* Radial mask helpers to fade decorative backgrounds toward edges */
-  .mask-radial {
-    -webkit-mask-image: radial-gradient(
-      ellipse at center,
-      black 0%,
-      transparent 72%
-    );
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
-  }
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-  }
-
-  /* Brand gradient text */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      120deg,
-      hsl(var(--foreground)) 0%,
-      hsl(var(--foreground)) 45%,
-      hsl(var(--brand)) 100%
-    );
-  }
-
-  /* Layered surface used for premium cards */
-  .surface {
-    background-color: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-  }
-
-  /* Soft ambient glow */
-  .glow-brand {
-    background: radial-gradient(
-      closest-side,
-      hsl(var(--brand) / 0.35),
-      transparent 100%
-    );
+  /* One focus treatment for every focusable thing that isn't a Button. */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 }

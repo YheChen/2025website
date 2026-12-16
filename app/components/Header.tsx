@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import {
   Github,
   Linkedin,
@@ -45,17 +45,17 @@ export default function Header() {
   const activeSection = useActiveSection(navItems.map((item) => item.id));
 
   return (
-    <>
-      <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/70 backdrop-blur-xl">
+    <MotionConfig reducedMotion="user">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
           {/* Brand + desktop nav */}
           <div className="flex items-center gap-8">
             <Link
               href="/"
-              className="flex items-center"
+              className="focus-ring flex items-center rounded-sm"
               aria-label="Yanzhen Chen, home"
             >
-              <span className="text-[0.95rem] font-semibold tracking-tight">
+              <span className="text-base font-semibold tracking-tight">
                 Yanzhen Chen
               </span>
             </Link>
@@ -68,7 +68,7 @@ export default function Header() {
                     key={id}
                     href={`#${id}`}
                     className={cn(
-                      "relative isolate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                      "focus-ring relative isolate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                       isActive
                         ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -195,18 +195,18 @@ export default function Header() {
                     key={id}
                     href={`#${id}`}
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
-                    <Icon className="h-5 w-5 text-brand" />
+                    <Icon className="h-5 w-5 text-muted-foreground" />
                     {label}
                   </Link>
                 ))}
                 <Link
                   href="/blog"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className="focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  <PenLine className="h-5 w-5 text-brand" />
+                  <PenLine className="h-5 w-5 text-muted-foreground" />
                   Blog
                 </Link>
               </nav>
@@ -240,6 +240,6 @@ export default function Header() {
           </div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }

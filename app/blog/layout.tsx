@@ -13,11 +13,11 @@ export default function BlogLayout({
 }) {
   return (
     <div className="relative flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="text-[0.95rem] font-semibold tracking-tight"
+            className="focus-ring rounded-sm text-base font-semibold tracking-tight"
             aria-label="Yanzhen Chen, home"
           >
             Yanzhen Chen
@@ -58,15 +58,15 @@ export default function BlogLayout({
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-border/70 bg-muted/20">
-        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 px-5 py-8 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+      <footer className="border-t border-border">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-5 py-8 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Yanzhen Chen
           </p>
           <div className="flex items-center gap-5 text-sm">
             <Link
               href="/"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="focus-ring rounded-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               Home
             </Link>
@@ -74,7 +74,7 @@ export default function BlogLayout({
               href={siteConfig.eats}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+              className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <UtensilsCrossed className="h-4 w-4" />
               TorontoEats
