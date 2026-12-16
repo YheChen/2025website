@@ -23,8 +23,11 @@ type RevealProps = {
  *
  * Visibility is driven by a plain IntersectionObserver with a failsafe timeout,
  * so content can NEVER get permanently stuck hidden, even if the observer
- * doesn't fire (e.g. a background-loaded tab) the timeout reveals it. Reduced
- * motion shows content instantly, and a <noscript> fallback covers no-JS.
+ * doesn't fire (e.g. a background-loaded tab) the timeout reveals it.
+ *
+ * The hidden state lives in CSS gated on the .js-reveal class that layout.tsx
+ * sets before first paint, so the server HTML is never shipped at opacity:0:
+ * if JS fails, is disabled, or reduced motion is on, the page is simply visible.
  */
 export default function Reveal({
   children,
@@ -68,18 +71,18 @@ export default function Reveal({
     };
   }, []);
 
-  const style: CSSProperties = {
-    opacity: shown ? 1 : 0,
-    transform: shown ? "none" : `translateY(${y}px)`,
+  const style = {
+    "--reveal-y": `${y}px`,
     transitionDelay: shown ? `${delay}s` : "0s",
-  };
+  } as CSSProperties;
 
   return (
     <div
       ref={ref}
       data-reveal=""
+      data-reveal-shown={shown ? "" : undefined}
       className={cn(
-        "motion-safe:transition-[opacity,transform] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "motion-safe:transition-[opacity,transform] motion-safe:duration-[420ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]",
         className
       )}
       style={style}

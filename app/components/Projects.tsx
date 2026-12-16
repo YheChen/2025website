@@ -11,8 +11,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      size="wide"
-      className="border-y border-border/60 bg-muted/30"
+      className="border-y border-border"
     >
       <SectionHeading
         index="02"

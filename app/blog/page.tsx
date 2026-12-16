@@ -18,7 +18,7 @@ export default function BlogIndex() {
   const posts = getAllPosts();
 
   return (
-    <Section className="py-16 md:py-20">
+    <Section>
       <SectionHeading
         label="Blog"
         title="Writing & notes."
@@ -33,8 +33,8 @@ export default function BlogIndex() {
         </div>
       ) : (
         <Reveal className="mt-12">
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card px-6 py-16 text-center shadow-soft">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-background text-brand">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card px-6 py-16 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-muted-foreground">
               <PenLine className="h-5 w-5" />
             </span>
             <div>
@@ -53,10 +53,10 @@ export default function BlogIndex() {
           href={siteConfig.eats}
           target="_blank"
           rel="noreferrer"
-          className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-soft-lg"
+          className="group focus-ring flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition-colors duration-150 hover:border-foreground/25"
         >
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-border bg-background text-2xl">
+            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-secondary text-2xl">
               🍜
             </span>
             <div>
@@ -68,7 +68,7 @@ export default function BlogIndex() {
               </p>
             </div>
           </div>
-          <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-colors group-hover:text-brand" />
+          <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
         </a>
       </Reveal>
     </Section>

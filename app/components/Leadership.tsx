@@ -13,7 +13,7 @@ export default function Leadership() {
         description="Roles where I've led teams, organized events, and given back to the community."
       />
 
-      <div className="mt-12 flex flex-col gap-5">
+      <div className="mt-12 flex flex-col gap-6">
         {leadership.map((entry, index) => (
           <ResumeCard
             key={entry.role + entry.org}

@@ -2,6 +2,8 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   darkMode: ["class"],
+  // Stops `hover:` styles latching on touch devices after a tap.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -65,6 +67,8 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        success: "hsl(var(--success))",
+        "logo-surface": "hsl(var(--logo-surface))",
         chart: {
           "1": "hsl(var(--chart-1))",
           "2": "hsl(var(--chart-2))",
@@ -84,16 +88,16 @@ const config: Config = {
         },
       },
       borderRadius: {
+        "2xl": "calc(var(--radius) + 8px)",
         xl: "calc(var(--radius) + 4px)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 8px)",
       },
       boxShadow: {
-        soft: "0 1px 2px hsl(var(--foreground) / 0.04), 0 4px 12px hsl(var(--foreground) / 0.04)",
+        soft: "0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 12px -2px hsl(var(--shadow-color) / 0.08)",
         "soft-lg":
-          "0 1px 2px hsl(var(--foreground) / 0.04), 0 12px 32px -8px hsl(var(--foreground) / 0.12)",
-        brand: "0 8px 30px -8px hsl(var(--brand) / 0.45)",
+          "0 1px 2px hsl(var(--shadow-color) / 0.06), 0 12px 32px -8px hsl(var(--shadow-color) / 0.14)",
       },
       keyframes: {
         "accordion-down": {
@@ -104,18 +108,10 @@ const config: Config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(12px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        shimmer: {
-          "100%": { transform: "translateX(100%)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
       typography: {
         DEFAULT: {
@@ -126,10 +122,10 @@ const config: Config = {
             "--tw-prose-links": "hsl(var(--brand))",
             "--tw-prose-bold": "hsl(var(--foreground))",
             "--tw-prose-counters": "hsl(var(--muted-foreground))",
-            "--tw-prose-bullets": "hsl(var(--brand) / 0.7)",
+            "--tw-prose-bullets": "hsl(var(--muted-foreground) / 0.5)",
             "--tw-prose-hr": "hsl(var(--border))",
             "--tw-prose-quotes": "hsl(var(--foreground))",
-            "--tw-prose-quote-borders": "hsl(var(--brand))",
+            "--tw-prose-quote-borders": "hsl(var(--border))",
             "--tw-prose-captions": "hsl(var(--muted-foreground))",
             "--tw-prose-code": "hsl(var(--foreground))",
             "--tw-prose-pre-code": "hsl(var(--foreground))",

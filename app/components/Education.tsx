@@ -15,10 +15,10 @@ export default function Education() {
       />
 
       <Reveal delay={0.05} className="mt-12">
-        <article className="overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">
+        <article className="overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row">
             <div className="flex-shrink-0">
-              <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-border bg-white p-2 shadow-soft">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-border bg-logo-surface p-2">
                 <Image
                   src="/uoftlogo.webp"
                   alt="University of Toronto logo"
@@ -43,7 +43,7 @@ export default function Education() {
               <p className="mt-0.5 text-sm font-medium text-muted-foreground">
                 University of Toronto
               </p>
-              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tabular-nums text-muted-foreground">
                 <span>
                   CS GPA: <span className="text-foreground">3.82</span>
                 </span>
@@ -57,12 +57,12 @@ export default function Education() {
 
               <div className="mt-6 border-t border-border pt-5">
                 <h4 className="eyebrow mb-4">Relevant coursework</h4>
-                <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm tabular-nums text-muted-foreground sm:grid-cols-2">
                   {coursework.map((course) => (
                     <li key={course} className="relative pl-5 text-pretty">
                       <span
                         aria-hidden
-                        className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-brand/70"
+                        className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-muted-foreground/60"
                       />
                       {course}
                     </li>

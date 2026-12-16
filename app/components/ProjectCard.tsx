@@ -21,7 +21,7 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
 
   return (
     <Reveal delay={delay} className="h-full">
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-foreground/15 hover:shadow-soft-lg">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-150 hover:border-foreground/25">
         <a
           href={previewHref}
           target="_blank"
@@ -34,7 +34,7 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
             alt={project.imgAlt || project.title}
             width={350}
             height={200}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover ease-out motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
             draggable={false}
           />
         </a>
@@ -43,11 +43,11 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
           <h3 className="text-base font-semibold tracking-tight text-foreground">
             {project.title}
           </h3>
-          <p className="mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1.5 text-pretty text-sm leading-[1.5] text-muted-foreground">
             {project.description}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mb-5 mt-4 flex flex-wrap gap-1.5">
             {project.tech.map((tech) => (
               <Badge key={`${project.title}-${tech}`} variant="tech">
                 {tech}
@@ -55,12 +55,12 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
             ))}
           </div>
 
-          <div className="mt-5 flex items-center gap-4 border-t border-border pt-4">
+          <div className="mt-auto flex items-center gap-4 border-t border-border pt-4">
             <a
               href={project.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <Github className="h-4 w-4" />
               Code
@@ -70,7 +70,7 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
                 href={ensureHttps(project.demo)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-brand-strong transition-colors hover:text-brand"
+                className="focus-ring inline-flex items-center gap-1 rounded-sm text-sm font-medium text-brand-strong transition-colors hover:text-brand"
               >
                 Live demo
                 <ArrowUpRight className="h-4 w-4" />

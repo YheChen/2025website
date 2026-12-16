@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileText, MapPin } from "lucide-react";
+import { FileText, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import AsciiArt from "./AsciiArt";
-import Reveal from "./Reveal";
 
 const facts = ["Computer Science", "Mathematics", "Statistics"];
 
@@ -16,17 +15,15 @@ export default function Home() {
     >
       {/* Decorative background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid mask-fade-b opacity-70" />
-        <div className="absolute left-1/2 top-[-12%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full glow-brand opacity-60 blur-2xl" />
         <AsciiArt className="absolute right-4 top-24 hidden text-[0.7rem] leading-[0.9] text-foreground/[0.05] sm:block lg:right-16 lg:text-base" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-24 text-center sm:px-6 md:py-32 lg:py-36">
+      {/* Above the fold: present on arrival, never faded in. */}
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 py-24 text-center sm:px-6 md:py-32 lg:px-8 lg:py-36">
         <div className="flex flex-col items-center gap-6">
           {/* Avatar */}
-          <Reveal delay={0} className="relative">
-            <div className="absolute -inset-4 rounded-full glow-brand opacity-50 blur-xl" />
-            <div className="relative rounded-full bg-gradient-to-br from-brand/60 via-border to-transparent p-[2px] shadow-soft-lg">
+          <div>
+            <div className="rounded-full bg-border p-px">
               <Image
                 src="/YanzhenSquare.webp"
                 alt="Yanzhen Chen"
@@ -37,47 +34,44 @@ export default function Home() {
                 draggable={false}
               />
             </div>
-          </Reveal>
+          </div>
 
           {/* Status pill */}
-          <Reveal delay={0.08}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground sm:rounded-full">
+              <span
+                aria-hidden
+                className="h-2 w-2 flex-none rounded-full bg-success"
+              />
               Seeking Summer 2027 Internship/Co-op Opportunities
             </span>
-          </Reveal>
+          </div>
 
           {/* Heading */}
-          <Reveal delay={0.16}>
+          <div>
             <h1 className="text-balance text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="text-gradient">Yanzhen Chen</span>
+              <span>Yanzhen Chen</span>
             </h1>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.22}>
-            <p className="font-mono text-sm uppercase tracking-[0.18em] text-muted-foreground sm:text-base">
+          <div>
+            <p className="text-sm font-medium text-muted-foreground sm:text-base">
               Computer Science · Mathematics · Statistics @ UofT
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.28}>
-            <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <div>
+            <p className="max-w-2xl text-pretty text-base leading-[1.55] text-muted-foreground sm:text-lg sm:leading-[1.5]">
               University of Toronto student passionate about software
               development, system design, and creating innovative solutions that
               solve real-world problems.
             </p>
-          </Reveal>
+          </div>
 
           {/* CTAs */}
-          <Reveal delay={0.36} className="mt-2 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Button variant="brand" size="lg" asChild>
-              <Link href="#contact">
-                Contact me
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Link href="#contact">Contact me</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <Link href="#projects">View projects</Link>
@@ -88,13 +82,10 @@ export default function Home() {
                 Resume
               </a>
             </Button>
-          </Reveal>
+          </div>
 
           {/* Meta row */}
-          <Reveal
-            delay={0.44}
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs text-muted-foreground"
-          >
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5" />
               Toronto, ON
@@ -107,7 +98,7 @@ export default function Home() {
                 {fact}
               </span>
             ))}
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

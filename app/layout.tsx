@@ -61,16 +61,21 @@ export default function RootLayout({
           data-website-id="be80316b-b3c0-4659-9eea-8f68076296f3"
         ></script>
         <script defer src="https://webring.ca/embed.js"></script>
-        <noscript>
-          {/* Ensure scroll-reveal content is visible without JavaScript */}
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
+        {/* Scroll-reveal hides content in CSS only once we know JS is alive and
+            motion is welcome, so a script failure can never blank the page. */}
+        <style>{`.js-reveal [data-reveal]:not([data-reveal-shown]){opacity:0;transform:translateY(var(--reveal-y,16px))}`}</style>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js-reveal')}catch(e){}`,
+          }}
+        />
       </head>
       <body className="min-h-screen font-sans">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
+          disableTransitionOnChange
           storageKey="portfolio-theme"
         >
           {children}

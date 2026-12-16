@@ -4,8 +4,6 @@ import type { ResumeEntry } from "./resume-data";
 
 type ResumeCardProps = ResumeEntry & {
   delay?: number;
-  /** Render bullets in two columns (used for dense lists like coursework). */
-  twoColumnBullets?: boolean;
 };
 
 export default function ResumeCard({
@@ -16,19 +14,13 @@ export default function ResumeCard({
   period,
   bullets,
   delay = 0,
-  twoColumnBullets = false,
 }: ResumeCardProps) {
   return (
     <Reveal delay={delay}>
-      <article className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-soft-lg sm:p-6">
-        {/* Brand accent rail revealed on hover */}
-        <span
-          aria-hidden
-          className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-brand to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
+      <article className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors duration-150 hover:border-foreground/25 sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row">
           <div className="flex-shrink-0">
-            <div className="h-14 w-14 overflow-hidden rounded-xl border border-border bg-white shadow-soft">
+            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border bg-logo-surface">
               <Image
                 src={logo}
                 alt={logoAlt}
@@ -54,19 +46,12 @@ export default function ResumeCard({
             </p>
 
             {bullets.length > 0 && (
-              <ul
-                className={
-                  "mt-4 gap-x-8 gap-y-2 text-sm leading-relaxed text-muted-foreground" +
-                  (twoColumnBullets
-                    ? " grid grid-cols-1 sm:grid-cols-2"
-                    : " flex flex-col")
-                }
-              >
+              <ul className="mt-4 flex max-w-3xl flex-col gap-y-2 text-sm leading-[1.5] text-muted-foreground">
                 {bullets.map((bullet, i) => (
                   <li key={i} className="relative pl-5 text-pretty">
                     <span
                       aria-hidden
-                      className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-brand/70"
+                      className="absolute left-0 top-[0.5em] h-1.5 w-1.5 rounded-full bg-muted-foreground/60"
                     />
                     {bullet}
                   </li>

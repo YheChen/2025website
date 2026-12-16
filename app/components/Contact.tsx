@@ -56,12 +56,8 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      className="relative isolate overflow-hidden border-t border-border/60"
+      className="border-t border-border"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute bottom-[-30%] left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full glow-brand opacity-40 blur-2xl" />
-      </div>
-
       <SectionHeading
         index="07"
         label="Contact"
@@ -72,10 +68,10 @@ export default function Contact() {
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         {/* Form */}
         <Reveal>
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">
+          <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
             {state.succeeded ? (
               <div className="flex h-full min-h-[20rem] flex-col items-center justify-center gap-4 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-success">
                   <CheckCircle2 className="h-7 w-7" />
                 </span>
                 <div>
@@ -86,7 +82,7 @@ export default function Contact() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="grid gap-5" noValidate>
+              <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-5" noValidate>
                 <div className="grid gap-2">
                   <Label htmlFor="name">Name</Label>
                   <Input
@@ -144,7 +140,7 @@ export default function Contact() {
                   variant="brand"
                   size="lg"
                   disabled={state.submitting}
-                  className="w-full"
+                  className="mt-auto w-full"
                 >
                   {state.submitting ? (
                     "Sending…"
@@ -162,18 +158,18 @@ export default function Contact() {
 
         {/* Contact info */}
         <Reveal delay={0.1}>
-          <div className="flex h-full flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">
+          <div className="flex h-full flex-col gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
             <div>
               <h3 className="eyebrow mb-5">Reach me directly</h3>
               <ul className="flex flex-col gap-2">
                 {contactLinks.map(({ icon: Icon, label, value, href, external }) => {
                   const content = (
                     <>
-                      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground transition-colors group-hover:border-brand/40 group-hover:text-brand">
-                        <Icon className="h-5 w-5" />
+                      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-colors duration-150 group-hover:text-foreground">
+                        <Icon className="h-4 w-4" />
                       </span>
                       <span className="flex flex-col">
-                        <span className="font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">
+                        <span className="text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">
                           {label}
                         </span>
                         <span className="text-sm font-medium text-foreground">
@@ -190,12 +186,12 @@ export default function Contact() {
                           href={href}
                           target={external ? "_blank" : undefined}
                           rel={external ? "noreferrer" : undefined}
-                          className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-accent"
+                          className="group focus-ring flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-accent"
                         >
                           {content}
                         </Link>
                       ) : (
-                        <div className="group flex items-center gap-3 rounded-xl p-2">
+                        <div className="flex items-center gap-3 rounded-lg p-2">
                           {content}
                         </div>
                       )}
@@ -207,7 +203,7 @@ export default function Contact() {
 
             <div className="mt-auto grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
               <div className="flex flex-col gap-1">
-                <span className="font-mono text-[0.7rem] uppercase tracking-wider text-brand-strong">
+                <span className="text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">
                   Location
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-sm text-foreground/90">
@@ -216,7 +212,7 @@ export default function Contact() {
                 </span>
               </div>
               <div className="flex flex-col gap-1">
-                <span className="font-mono text-[0.7rem] uppercase tracking-wider text-brand-strong">
+                <span className="text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">
                   Availability
                 </span>
                 <span className="text-sm text-foreground/90">
