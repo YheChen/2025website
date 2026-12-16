@@ -27,9 +27,30 @@ export const experience: ResumeEntry[] = [
     logoAlt: "University of Toronto logo",
     role: "Teaching Assistant",
     org: "University of Toronto, Department of Computer Science",
-    period: "Jan 2026 – Present",
+    period: "Dec 2026 – Present",
     bullets: [
-      "CSC165H1: Mathematical Expression and Reasoning for Computer Science (Winter 2026).",
+      "CSC165H1: Mathematical Expression and Reasoning for Computer Science (Winter 2027), with Professor Harry Sha and Professor Gary Baumgartner.",
+    ],
+  },
+  {
+    logo: "/uoftcslogo.webp",
+    logoAlt: "University of Toronto logo",
+    role: "Undergraduate Researcher",
+    org: "University of Toronto, Department of Computer Science",
+    period: "Jul 2026 – Present",
+    bullets: [
+      "Computing education research on how students learn from practice questions and peer discussion, using IQBank in CSC369 (Operating Systems), supervised by Professor Jack Sun.",
+    ],
+  },
+  {
+    logo: "/uoftcslogo.webp",
+    logoAlt: "University of Toronto logo",
+    role: "Teaching Assistant",
+    org: "University of Toronto, Department of Computer Science",
+    period: "Jan 2026 – Apr 2026",
+    bullets: [
+      "CSC165H1: Mathematical Expression and Reasoning for Computer Science (Winter 2026), with Professor François Pitt and Professor Gary Baumgartner.",
+      "Graded and invigilated two of the term tests and the final exam.",
     ],
   },
   {
@@ -71,6 +92,16 @@ export const leadership: ResumeEntry[] = [
     ],
   },
   {
+    logo: "/CSSULOGO.webp",
+    logoAlt: "CSSU logo",
+    role: "Director of Technology",
+    org: "Computer Science Student Union, Toronto, ON",
+    period: "May 2025 – Aug 2025",
+    bullets: [
+      "Restructured the CSSU technology team over the summer, coordinating technical projects and establishing the team structure used for subsequent developer recruitment and development.",
+    ],
+  },
+  {
     logo: "/iqbank.webp",
     logoAlt: "IQBank logo",
     role: "Technical Lead & Software Engineer",
@@ -98,7 +129,7 @@ export const leadership: ResumeEntry[] = [
     logoAlt: "MarkUs project logo",
     role: "Open Source Software Engineer",
     org: "University of Toronto, Department of Computer Science, MarkUs Project · Toronto, ON",
-    period: "May 2026 – Present",
+    period: "May 2026 – Dec 2026",
     bullets: [
       "Contributed 20 merged pull requests to MarkUs, an open-source Ruby on Rails assignment-management platform used by over 15,000 students across the University of Toronto, University of Waterloo, and École Centrale de Nantes, improving authentication, instructor workflows, course administration, and testing infrastructure.",
     ],

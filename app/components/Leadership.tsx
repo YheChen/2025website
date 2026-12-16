@@ -16,7 +16,7 @@ export default function Leadership() {
       <div className="mt-12 flex flex-col gap-6">
         {leadership.map((entry, index) => (
           <ResumeCard
-            key={entry.role + entry.org}
+            key={entry.role + entry.org + entry.period}
             {...entry}
             delay={index * 0.06}
           />

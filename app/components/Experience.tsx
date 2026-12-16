@@ -17,7 +17,7 @@ export default function Experience() {
 
       <div className="mt-12 flex flex-col gap-6">
         {experience.map((entry, index) => (
-          <ResumeCard key={entry.role + entry.org} {...entry} delay={index * 0.06} />
+          <ResumeCard key={entry.role + entry.org + entry.period} {...entry} delay={index * 0.06} />
         ))}
       </div>
     </Section>
