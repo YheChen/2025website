@@ -139,7 +139,7 @@ export const leadership: ResumeEntry[] = [
     logoAlt: "UTMIST logo",
     role: "Software Engineer",
     org: "University of Toronto Machine Intelligence Team",
-    period: "May 2025 – Present",
+    period: "May 2025 – Oct 2026",
     bullets: [
       "Developed features for a Next.js, TypeScript, and Supabase platform serving 1,500+ monthly visitors, including administrative tooling and access-control functionality.",
       "Contributed 15 merged pull requests implementing administrative tooling, responsive interfaces, analytics integration, and performance improvements.",
