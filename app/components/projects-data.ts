@@ -12,7 +12,7 @@ export const projects: Project[] = [
   {
     title: "TorontoGuessr",
     description:
-      "Street View geolocation game that tests your knowledge of downtown Toronto, averaging 300 monthly players across 2,000+ playable locations.",
+      "Street View geolocation game that tests your knowledge of downtown Toronto, with 8,500+ games played, a daily challenge, and real-time multiplayer.",
     tech: ["TypeScript", "Next.js", "Tailwind", "Supabase", "Google Maps API"],
     imgAlt: "TorontoGuessr",
     imgSrc: "/projects/TorontoGuessrThumbnail.webp",
@@ -165,7 +165,7 @@ export const projects: Project[] = [
   },
   {
     title: "CSSU Website",
-    description: "Website representing over 5000 CS students at UofT",
+    description: "Website for UofT's Computer Science Student Union",
     tech: ["Next.js", "TypeScript", "Tailwind"],
     imgAlt: "CSSU Website",
     imgSrc: "/projects/CSSUSiteThumbnail.webp",
@@ -274,6 +274,10 @@ export const hiddenProjectTitles = new Set<string>([
   "Job Application Helper",
   "Graphing Calculator",
   "Exam Timer",
+  "Pokedex Web App",
+  "Todo List",
+  "Grade Calculator",
+  "Guess Who Game",
 ]);
 
 export function ensureHttps(url: string): string {

@@ -13,9 +13,11 @@ export const experience: ResumeEntry[] = [
     logoAlt: "Bree logo",
     role: "Software Engineer Intern",
     org: "Bree (YC S21), Toronto, ON",
-    period: "May 2026 – Present",
+    period: "May 2026 – Dec 2026",
     bullets: [
       "Selected as 1 of 3 Software Engineering interns from a pool of 3,000+ applicants.",
+      "Hardened Interac e-Transfer disbursement against duplicate and dropped payments by persisting provider acknowledgements, keying retries for idempotency, and blocking retries on already-acknowledged transfers.",
+      "Built webhook receivers and ingestion modules in TypeScript on AWS Lambda that propagate retryable failures and guard against out-of-order delivery; authored 11 production PostgreSQL migrations.",
       "Led the migration of Bree's production React Native application from React Navigation to Expo Router across 78 screens and 230+ navigation call sites; scoped a 4-milestone, 25-ticket roadmap, built migration infrastructure, and coordinated delivery through incremental releases.",
       "Designed a dual-mode navigation architecture preserving all 9 existing helper APIs, implemented typed routes, deep-link ownership, analytics parity, and route-completeness validation, then verified both routing implementations against the application's 745-test Jest suite.",
       "Built production full-stack features for a consumer fintech platform serving over 800,000 users using React, Material UI, AWS Lambda, Netlify Functions, and Supabase/PostgreSQL; delivered internal tooling, workflow automation, secure data exports, and operational improvements for customer-support teams.",
@@ -131,7 +133,7 @@ export const leadership: ResumeEntry[] = [
     org: "University of Toronto, Department of Computer Science, MarkUs Project · Toronto, ON",
     period: "May 2026 – Dec 2026",
     bullets: [
-      "Contributed 20 merged pull requests to MarkUs, an open-source Ruby on Rails assignment-management platform used by over 15,000 students across the University of Toronto, University of Waterloo, and École Centrale de Nantes, improving authentication, instructor workflows, course administration, and testing infrastructure.",
+      "Contributed 40 merged pull requests to MarkUs, an open-source Ruby on Rails assignment-management platform used by over 15,000 students across the University of Toronto, University of Waterloo, and École Centrale de Nantes, improving authentication, instructor workflows, course administration, and testing infrastructure.",
     ],
   },
   {

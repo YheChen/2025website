@@ -216,7 +216,7 @@ export default function Contact() {
                   Availability
                 </span>
                 <span className="text-sm text-foreground/90">
-                  Open to internships & project collaborations
+                  Open to project collaborations
                 </span>
               </div>
             </div>
