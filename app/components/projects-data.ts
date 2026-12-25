@@ -287,3 +287,20 @@ export function ensureHttps(url: string): string {
 export const visibleProjects = projects.filter(
   (project) => !hiddenProjectTitles.has(project.title)
 );
+
+/** Shown up front in the Projects section, in this order. */
+export const featuredProjectTitles = [
+  "TorontoGuessr",
+  "NovaOS",
+  "ChenDB",
+  "FPS Engine",
+];
+
+export const featuredProjects = featuredProjectTitles
+  .map((title) => visibleProjects.find((project) => project.title === title))
+  .filter((project): project is Project => project !== undefined);
+
+/** Everything else, behind the "Show more projects" toggle. */
+export const moreProjects = visibleProjects.filter(
+  (project) => !featuredProjectTitles.includes(project.title)
+);
