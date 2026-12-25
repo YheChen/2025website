@@ -296,7 +296,10 @@ export const featuredProjects = featuredProjectTitles
   .map((title) => visibleProjects.find((project) => project.title === title))
   .filter((project): project is Project => project !== undefined);
 
-/** Everything else, behind the "Show more projects" toggle. */
-export const moreProjects = visibleProjects.filter(
-  (project) => !featuredProjectTitles.includes(project.title)
-);
+/** Every visible project, featured ones first, for the /projects page. */
+export const allProjects = [
+  ...featuredProjects,
+  ...visibleProjects.filter(
+    (project) => !featuredProjectTitles.includes(project.title)
+  ),
+];
