@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import { siteConfig } from "@/lib/site";
+
+const title = "Yanzhen Chen | Portfolio";
+const description =
+  "Computer science at the University of Toronto, software engineering at Bree, and interactive tools for exploring databases and operating systems.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yanzhenchen.ca"),
-  title: {
-    default: "Yanzhen Chen | Portfolio",
-    template: "%s | Yanzhen Chen",
-  },
-  description:
-    "Yanzhen Chen, Computer Science, Mathematics & Statistics student at the University of Toronto, building software, machine learning, and thoughtful products.",
+  metadataBase: new URL(siteConfig.url),
+  title: { default: title, template: "%s | Yanzhen Chen" },
+  description,
   keywords: [
     "Yanzhen Chen",
     "Software Developer",
@@ -20,57 +21,44 @@ export const metadata: Metadata = {
     "Computer Science",
     "Machine Learning",
     "Portfolio",
+    "Database Systems",
+    "Operating Systems",
   ],
-  authors: [{ name: "Yanzhen Chen" }],
-  creator: "Yanzhen Chen",
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://yanzhenchen.ca",
-    title: "Yanzhen Chen | Portfolio",
-    description:
-      "Computer Science, Mathematics & Statistics student at the University of Toronto, building software, machine learning, and thoughtful products.",
-    siteName: "Yanzhen Chen",
+    url: siteConfig.url,
+    title,
+    description,
+    siteName: siteConfig.name,
+    images: ["/social.webp"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yanzhen Chen | Portfolio",
-    description:
-      "Computer Science, Mathematics & Statistics student at the University of Toronto.",
+    title,
+    description,
+    images: ["/social.webp"],
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  icons: { icon: "/yc.svg" },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={GeistSans.variable}>
       <head>
         <script
           defer
           src="https://cloud.umami.is/script.js"
           data-website-id="be80316b-b3c0-4659-9eea-8f68076296f3"
-        ></script>
-        <script defer src="https://webring.ca/embed.js"></script>
-        {/* Scroll-reveal hides content in CSS only once we know JS is alive and
-            motion is welcome, so a script failure can never blank the page. */}
-        <style>{`.js-reveal [data-reveal]:not([data-reveal-shown]){opacity:0;transform:translateY(var(--reveal-y,16px))}`}</style>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js-reveal')}catch(e){}`,
-          }}
         />
+        <script defer src="https://webring.ca/embed.js" />
       </head>
-      <body className="min-h-screen font-sans">
+      <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -78,8 +66,14 @@ export default function RootLayout({
           disableTransitionOnChange
           storageKey="portfolio-theme"
         >
-          {children}
-          <ThemeToggle />
+          <a className="skip" href="#main">
+            Skip to content
+          </a>
+          <Header />
+          <main id="main" tabIndex={-1} className="wrap">
+            {children}
+          </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

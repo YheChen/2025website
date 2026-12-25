@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/portfolio.test.mjs",
+    "test:layout": "node tests/layout.test.mjs"
   },
   "dependencies": {
     "@formspree/react": "^3.0.0",
@@ -45,12 +48,10 @@
     "cmdk": "1.0.4",
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
-    "framer-motion": "^12.7.3",
     "geist": "^1.7.2",
     "gray-matter": "^4.0.3",
     "input-otp": "1.4.1",
     "lucide-react": "^0.454.0",
-    "motion": "^12.9.7",
     "next": "15.2.8",
     "next-mdx-remote": "^6.0.0",
     "next-themes": "^0.4.4",
@@ -58,7 +59,6 @@
     "react-day-picker": "9.13.2",
     "react-dom": "^19",
     "react-hook-form": "^7.54.1",
-    "react-icons": "^5.5.0",
     "react-resizable-panels": "^2.1.7",
     "reading-time": "^1.5.0",
     "recharts": "2.15.0",
@@ -79,6 +79,8 @@
     "eslint-config-next": "^15.2.8",
     "postcss": "^8",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5"
+    "typescript": "^5",
+    "playwright": "^1.58.0",
+    "axe-core": "^4.10.3"
   }
 }

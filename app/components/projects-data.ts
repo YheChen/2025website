@@ -1,5 +1,6 @@
 export type Project = {
   title: string;
+  category?: string;
   description: string;
   tech: string[];
   imgAlt: string;
@@ -11,18 +12,26 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "TorontoGuessr",
+    category: "Games & puzzles",
     description:
-      "Street View geolocation game that tests your knowledge of downtown Toronto, averaging 300 monthly players across 2,000+ playable locations.",
-    tech: ["TypeScript", "Next.js", "Tailwind", "Supabase", "Google Maps API"],
+      "A Street View game with multiplayer rooms, daily challenges and over 2,000 curated Toronto locations.",
+    tech: [
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Supabase",
+      "Google Maps API",
+    ],
     imgAlt: "TorontoGuessr",
     imgSrc: "/projects/TorontoGuessrThumbnail.webp",
     github: "https://github.com/YheChen/TorontoGuessr",
-    demo: "https://torontoguessr.ca/",
+    demo: "https://www.torontoguessr.ca/",
   },
   {
     title: "NovaOS",
+    category: "Systems & developer tools",
     description:
-      "Browser-based operating-systems lab that compiles a toy language through a real toolchain and lets you time-travel through CPU, memory, and syscalls.",
+      "An operating systems lab with a C-like compiler, a 32-bit virtual machine and a time-travel debugger.",
     tech: ["TypeScript", "Turborepo", "Vitest", "Playwright"],
     imgAlt: "NovaOS",
     imgSrc: "/projects/NovaOSThumbnail.webp",
@@ -31,16 +40,18 @@ export const projects: Project[] = [
   },
   {
     title: "ChenDB",
+    category: "Systems & developer tools",
     description:
-      "Relational database engine written from scratch in Python: pages, B+ trees, a cost-based planner, WAL recovery, and MVCC, with a visual explorer that shows the engine working as it runs.",
+      "A relational database written in Python with a visual explorer for storage, query plans and transactions.",
     tech: ["Python", "TypeScript", "React", "Pyodide", "WebAssembly"],
     imgAlt: "ChenDB visual database explorer",
     imgSrc: "/projects/ChenDBThumbnail.webp",
     github: "https://github.com/YheChen/ChenDB",
-    demo: "https://chen-db.vercel.app",
+    demo: "https://chendb.vercel.app/",
   },
   {
     title: "FPS Engine",
+    category: "Systems & developer tools",
     description:
       "Custom C++23 game engine and the online multiplayer shooter built on it, with an authoritative dedicated server, client-side prediction, snapshot interpolation, and lag compensation.",
     tech: ["C++", "CMake", "WebAssembly", "Catch2"],
@@ -51,8 +62,9 @@ export const projects: Project[] = [
   },
   {
     title: "CMemoryViz",
+    category: "Systems & developer tools",
     description:
-      "Browser-based visualizer for C memory: write C and step through execution while the stack, heap, and pointer arrows build up, with breakpoints and an exam mode for practice.",
+      "Step through C programs and watch the stack, heap and pointers change. Includes breakpoints and an exam mode.",
     tech: ["TypeScript", "React", "Vite", "Monaco"],
     imgAlt: "CMemoryViz memory diagram",
     imgSrc: "/projects/CMemoryVizThumbnail.webp",
@@ -61,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     title: "LeetCord",
+    category: "Systems & developer tools",
     description:
       "Discord bot for LeetCode communities with linking, daily tracking, streaks, and leaderboards.",
     tech: ["TypeScript", "Discord.js", "Prisma", "PostgreSQL"],
@@ -70,6 +83,7 @@ export const projects: Project[] = [
   },
   {
     title: "Job Bot",
+    category: "Systems & developer tools",
     description:
       "Discord bot that discovers software engineering internships across Ashby, Greenhouse, Lever, and Workday, then de-duplicates, scores, and posts them as rich embeds.",
     tech: ["Python", "discord.py", "SQLAlchemy", "PostgreSQL", "Docker"],
@@ -79,9 +93,10 @@ export const projects: Project[] = [
   },
   {
     title: "PokéScale",
+    category: "Games & puzzles",
     description:
-      "Browser game about scale: resize one Pokémon until it looks the right size beside a reference. All 1,025 species, five rounds, fully static with no backend.",
-    tech: ["Next.js", "TypeScript", "React", "Tailwind", "Vitest"],
+      "Resize a Pokémon to match its real scale beside another species. Five rounds drawn from 1,025 species.",
+    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Vitest"],
     imgAlt: "PokéScale scale-guessing game",
     imgSrc: "/projects/PokeScaleThumbnail.webp",
     github: "https://github.com/YheChen/PokemonSize",
@@ -89,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     title: "Train in a Snap",
+    category: "Machine learning & experiments",
     description:
       "Immersive AR safety training prototype with real-time voice guidance.",
     tech: ["Python", "TypeScript", "Flask", "Snap3D", "Vapi Voice AI"],
@@ -98,6 +114,7 @@ export const projects: Project[] = [
   },
   {
     title: "Wordle Solver",
+    category: "Systems & developer tools",
     description:
       "Information-theory Wordle solver that recommends the highest-entropy next guess, with a Next.js UI and FastAPI backend.",
     tech: ["Next.js", "TypeScript", "FastAPI", "Python", "NumPy"],
@@ -108,9 +125,10 @@ export const projects: Project[] = [
   },
   {
     title: "Gridwright",
+    category: "Games & puzzles",
     description:
       "Daily logic and word puzzle platform with four games, procedurally generated boards verified by a solver, seeded daily challenges, and full offline play.",
-    tech: ["Next.js", "TypeScript", "React", "Tailwind", "Zustand"],
+    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Zustand"],
     imgAlt: "Gridwright puzzle platform",
     imgSrc: "/projects/GridwrightThumbnail.webp",
     github: "https://github.com/YheChen/LinkedinPractice",
@@ -118,9 +136,10 @@ export const projects: Project[] = [
   },
   {
     title: "EyeTrack Ad Demo",
+    category: "Machine learning & experiments",
     description:
       "A demo ad that only plays while you're looking at it, using in-browser MediaPipe gaze tracking that never leaves the device.",
-    tech: ["React", "TypeScript", "Vite", "MediaPipe", "Tailwind"],
+    tech: ["React", "TypeScript", "Vite", "MediaPipe", "Tailwind CSS"],
     imgAlt: "EyeTrack Ad Demo",
     imgSrc: "/projects/EyeTrackerThumbnail.webp",
     github: "https://github.com/YheChen/UnethicalAdEyeTracker",
@@ -128,9 +147,10 @@ export const projects: Project[] = [
   },
   {
     title: "TorontoEats",
+    category: "Web applications",
     description:
       "A personal map of every restaurant I've eaten at in Toronto, with ratings, cuisine filters, and 2D and 3D map views.",
-    tech: ["Next.js", "TypeScript", "Tailwind", "MapLibre", "Zustand"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "MapLibre", "Zustand"],
     imgAlt: "TorontoEats restaurant map",
     imgSrc: "/projects/TorontoEatsThumbnail.webp",
     github: "https://github.com/YheChen/RestaurantBlog",
@@ -138,6 +158,7 @@ export const projects: Project[] = [
   },
   {
     title: "Columns",
+    category: "Games & puzzles",
     description:
       "Browser remake of a MIPS assembly Columns puzzle game, reimplemented natively in TypeScript on Canvas.",
     tech: ["TypeScript", "Vite", "Canvas", "Tone.js"],
@@ -148,16 +169,18 @@ export const projects: Project[] = [
   },
   {
     title: "Indoor Outdoor Classifier",
+    category: "Machine learning & experiments",
     description:
       "Flask web app that classifies indoor and outdoor images using a custom-trained CNN with 85% validation accuracy.",
-    tech: ["Pytorch", "Flask", "Matplotlib", "scikit-learn"],
+    tech: ["PyTorch", "Flask", "Matplotlib", "scikit-learn"],
     imgAlt: "Indoor Outdoor Classifier",
     imgSrc: "/projects/IndoorDetectorThumbnail.webp",
     github: "https://github.com/YheChen/IndoorDetector",
   },
   {
     title: "GuessUp",
-    description: "Mobile charades game with custom prompts",
+    category: "Games & puzzles",
+    description: "Mobile charades game with custom prompts.",
     tech: ["React Native", "TypeScript"],
     imgAlt: "GuessUp",
     imgSrc: "/projects/GuessUpThumbnail.webp",
@@ -165,8 +188,10 @@ export const projects: Project[] = [
   },
   {
     title: "CSSU Website",
-    description: "Website representing over 5000 CS students at UofT",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    category: "Web applications",
+    description:
+      "The University of Toronto Computer Science Student Union website.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "CSSU Website",
     imgSrc: "/projects/CSSUSiteThumbnail.webp",
     github: "https://github.com/cssu/cssu.ca",
@@ -174,7 +199,8 @@ export const projects: Project[] = [
   },
   {
     title: "Gyroscopic Authenticator",
-    description: "Phone tilt-based authentication system",
+    category: "Machine learning & experiments",
+    description: "Phone tilt-based authentication system.",
     tech: ["Next.js", "React Native", "Firebase"],
     imgAlt: "Gyroscopic Authenticator",
     imgSrc: "/projects/TiltAuthThumbnail.webp",
@@ -182,32 +208,36 @@ export const projects: Project[] = [
   },
   {
     title: "Movie Review Platform",
-    description: "Java-based movie review system with MongoDB",
-    tech: ["Java", "JavaSwing", "MongoDB"],
+    category: "Web applications",
+    description: "Java-based movie review system with MongoDB.",
+    tech: ["Java", "Swing", "MongoDB"],
     imgAlt: "Movie Review Platform",
     imgSrc: "/projects/IMDBRipOffThumbnail.webp",
     github: "https://github.com/YheChen/IMDBRipOff",
   },
   {
     title: "Player Profile Analyzer",
-    description: "Game performance metrics analysis tool for League of Legends",
-    tech: ["Next.js", "React.js", "TypeScript"],
+    category: "Web applications",
+    description:
+      "Game performance metrics analysis tool for League of Legends.",
+    tech: ["Next.js", "React", "TypeScript"],
     imgAlt: "Player Profile Analyzer",
     imgSrc: "/projects/OPGGThumbnail.webp",
     github: "https://github.com/YheChen/leagueplayertrackerv2",
   },
   {
     title: "Health Record Summarizer",
-    description: "AI-powered medical record analysis tool",
-    tech: ["React.js", "Python"],
+    description: "AI-powered medical record analysis tool.",
+    tech: ["React", "Python"],
     imgAlt: "Health Record Summarizer",
     imgSrc: "/projects/MedEasyThumbnail.webp",
     github: "https://github.com/gr125/treehacks24",
   },
   {
     title: "Pokedex Web App",
-    description: "React-based Pokemon database",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    category: "Web applications",
+    description: "A searchable Pokémon directory built with React.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "Pokedex Web App",
     imgSrc: "/projects/PokedexThumbnail.webp",
     github: "https://github.com/YheChen/pokedex",
@@ -215,8 +245,9 @@ export const projects: Project[] = [
   },
   {
     title: "Todo List",
-    description: "Simple task management app",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    category: "Web applications",
+    description: "Simple task management app.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "Todo List",
     imgSrc: "/projects/TodoListThumbnail.webp",
     github: "https://github.com/YheChen/chentodo",
@@ -224,8 +255,9 @@ export const projects: Project[] = [
   },
   {
     title: "Grade Calculator",
-    description: "Calculator for course grades that supports multiple courses",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    category: "Web applications",
+    description: "Calculator for course grades that supports multiple courses.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "Grade Calculator",
     imgSrc: "/projects/GradeCalculatorThumbnail.webp",
     github: "https://github.com/YheChen/GradeCalculator",
@@ -233,8 +265,8 @@ export const projects: Project[] = [
   },
   {
     title: "Job Application Helper",
-    description: "Quick copy paste job application tool",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    description: "A clipboard for recurring job application questions.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "Job Copy Paste Helper",
     imgSrc: "/projects/JobAppThumbnail.webp",
     github: "https://github.com/YheChen/Job-Application-Copy-Paste",
@@ -242,8 +274,8 @@ export const projects: Project[] = [
   },
   {
     title: "Exam Timer",
-    description: "Live countdown for upcoming tests",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    description: "Live countdown for upcoming tests.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "ExamCountdown",
     imgSrc: "/projects/ExamCountdownThumbnail.webp",
     github: "https://github.com/YheChen/ExamCountdown",
@@ -251,8 +283,8 @@ export const projects: Project[] = [
   },
   {
     title: "Graphing Calculator",
-    description: "Online graphing calculator",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
+    description: "Online graphing calculator.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     imgAlt: "Graphing Calculator",
     imgSrc: "/projects/GraphingCalcThumbnail.webp",
     github: "https://github.com/YheChen/GraphingCalculator",
@@ -260,8 +292,9 @@ export const projects: Project[] = [
   },
   {
     title: "Guess Who Game",
-    description: "Fun guessing game with friends",
-    tech: ["Next.js", "JavaScript", "Tailwind"],
+    category: "Games & puzzles",
+    description: "A guessing game to play with friends.",
+    tech: ["Next.js", "JavaScript", "Tailwind CSS"],
     imgAlt: "Guess Who Game",
     imgSrc: "/projects/GuessWhoThumbnail.webp",
     github: "https://github.com/YheChen/GuessWho",
@@ -276,10 +309,6 @@ export const hiddenProjectTitles = new Set<string>([
   "Exam Timer",
 ]);
 
-export function ensureHttps(url: string): string {
-  return url.startsWith("http") ? url : `https://${url}`;
-}
-
 export const visibleProjects = projects.filter(
-  (project) => !hiddenProjectTitles.has(project.title)
+  (project) => !hiddenProjectTitles.has(project.title),
 );

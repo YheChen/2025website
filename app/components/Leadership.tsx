@@ -1,27 +1,29 @@
-import Section from "./Section";
-import SectionHeading from "./SectionHeading";
-import ResumeCard from "./ResumeCard";
+import { Plus } from "lucide-react";
 import { leadership } from "./resume-data";
-
 export default function Leadership() {
   return (
-    <Section id="leadership">
-      <SectionHeading
-        index="06"
-        label="Leadership"
-        title="Leadership & volunteer experience."
-        description="Roles where I've led teams, organized events, and given back to the community."
-      />
-
-      <div className="mt-12 flex flex-col gap-6">
-        {leadership.map((entry, index) => (
-          <ResumeCard
-            key={entry.role + entry.org + entry.period}
-            {...entry}
-            delay={index * 0.06}
-          />
-        ))}
-      </div>
-    </Section>
+    <section tabIndex={-1} id="leadership" className="chapter">
+      <h2>Leadership &amp; open source</h2>
+      {leadership.map((group) => (
+        <details className="organization" key={group.org}>
+          <summary>
+            <span className="org-name">{group.org}</span>
+            <span>{group.highlight}</span>
+            <Plus />
+          </summary>
+          <div className="progression">
+            {group.roles.map((item) => (
+              <div key={item.title}>
+                <div className="role">
+                  <strong>{item.title}</strong>
+                  <span className="date">{item.period}</span>
+                </div>
+                <p>{item.note}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
   );
 }

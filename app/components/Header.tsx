@@ -1,245 +1,196 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { motion, AnimatePresence, MotionConfig } from "framer-motion";
-import {
-  Github,
-  Linkedin,
-  FileText,
-  User,
-  FolderKanban,
-  Code2,
-  GraduationCap,
-  Briefcase,
-  Mail,
-  Menu,
-  X,
-  PenLine,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { FileText, Github, Linkedin, Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { siteConfig } from "@/lib/site";
 
-import { Button } from "@/components/ui/button";
-import { useActiveSection } from "@/hooks/use-active-section";
-import { cn } from "@/lib/utils";
-
-const navItems = [
-  { id: "about", label: "About", icon: User },
-  { id: "projects", label: "Projects", icon: FolderKanban },
-  { id: "skills", label: "Skills", icon: Code2 },
-  { id: "education", label: "Education", icon: GraduationCap },
-  { id: "experience", label: "Experience", icon: Briefcase },
-  { id: "contact", label: "Contact", icon: Mail },
-] as const;
-
-const socials = [
-  { href: "https://github.com/YheChen", label: "GitHub", icon: Github },
-  {
-    href: "https://linkedin.com/in/yanzhenchen",
-    label: "LinkedIn",
-    icon: Linkedin,
-  },
-] as const;
-
+const sections = [
+  "Experience",
+  "Projects",
+  "Leadership",
+  "Education",
+  "Contact",
+];
+const menuLinks = ["About", ...sections];
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const activeSection = useActiveSection(navItems.map((item) => item.id));
+  const path = usePathname();
+  const [active, setActive] = useState("");
+  const drawer = useRef<HTMLDialogElement>(null);
 
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = drawer.current!;
+    const trigger = document.querySelector<HTMLButtonElement>(".menu-trigger");
+    const close = () => {
+      if (trigger?.offsetWidth === 0) dialog.close();
+    };
+    window.addEventListener("resize", close);
+    return () => window.removeEventListener("resize", close);
+  }, []);
+
+  useEffect(() => {
+    if (path !== "/") return;
+    const targets = menuLinks.map((label) =>
+      document.getElementById(label.toLowerCase()),
+    );
+    function track() {
+      const atEnd =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 1;
+      const current = targets
+        .filter(
+          (el) =>
+            el &&
+            el.getBoundingClientRect().top <= window.innerHeight * 0.25 + 50,
+        )
+        .pop();
+      const education = document.getElementById("education");
+      const readingEducation =
+        location.hash === "#education" &&
+        education &&
+        education.getBoundingClientRect().top >= 0;
+      setActive(
+        atEnd
+          ? readingEducation
+            ? "education"
+            : "contact"
+          : (current?.id ?? ""),
+      );
+    }
+    track();
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("resize", track);
+    window.addEventListener("hashchange", track);
+    return () => {
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("resize", track);
+      window.removeEventListener("hashchange", track);
+    };
+  }, [path]);
+  function nav(labels: string[]) {
+    return labels.map((label) => {
+      const key = label.toLowerCase();
+      const selected =
+        path === "/"
+          ? active === key
+          : path === "/projects" && key === "projects";
+      return (
+        <a
+          href={`/#${key}`}
+          key={key}
+          aria-current={selected ? "location" : undefined}
+          onClick={() => drawer.current?.close()}
+        >
+          {label}
+        </a>
+      );
+    });
+  }
   return (
-    <MotionConfig reducedMotion="user">
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
-          {/* Brand + desktop nav */}
-          <div className="flex items-center gap-8">
-            <Link
-              href="/"
-              className="focus-ring flex items-center rounded-sm"
-              aria-label="Yanzhen Chen, home"
-            >
-              <span className="text-base font-semibold tracking-tight">
-                Yanzhen Chen
-              </span>
-            </Link>
-
-            <nav className="hidden items-center gap-1 md:flex">
-              {navItems.map(({ id, label }) => {
-                const isActive = activeSection === id;
-                return (
-                  <Link
-                    key={id}
-                    href={`#${id}`}
-                    className={cn(
-                      "focus-ring relative isolate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
-                      isActive
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="navPill"
-                        className="absolute inset-0 -z-10 rounded-full bg-accent"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 32,
-                        }}
-                      />
-                    )}
-                    {label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="hidden sm:inline-flex"
-              asChild
-            >
-              <Link href="/blog">
-                <PenLine className="h-4 w-4" />
-                Blog
-              </Link>
-            </Button>
-            <div className="hidden items-center gap-1 sm:flex">
-              {socials.map(({ href, label, icon: Icon }) => (
-                <Button key={label} variant="ghost" size="icon" asChild>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </a>
-                </Button>
-              ))}
-            </div>
-            <Button
-              variant="brand"
-              size="sm"
-              className="hidden sm:inline-flex"
-              asChild
-            >
-              <a href="/resume.pdf" target="_blank" rel="noreferrer">
-                <FileText className="h-4 w-4" />
-                Resume
-              </a>
-            </Button>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setIsMenuOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu className="h-6 w-6" />
-            </Button>
-          </div>
+    <header className="masthead">
+      <div className="wrap mast-row">
+        <Link className="wordmark" href="/" aria-label="Yanzhen Chen, home">
+          {siteConfig.name}
+        </Link>
+        <nav aria-label="Main" className="desktop-links">
+          {nav(sections)}
+        </nav>
+        <div className="actions">
+          <a
+            className="icon network"
+            href={siteConfig.github}
+            aria-label="GitHub"
+          >
+            <Github />
+          </a>
+          <a
+            className="icon network"
+            href={siteConfig.linkedin}
+            aria-label="LinkedIn"
+          >
+            <Linkedin />
+          </a>
+          <ThemeToggle />
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="button"
+          >
+            <FileText /> Résumé
+          </a>
+          <button
+            className="icon menu-trigger"
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-controls="menu"
+            aria-expanded={open}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              drawer.current?.showModal();
+              setOpen(true);
+            }}
+          >
+            <Menu />
+          </button>
         </div>
-      </header>
-
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <div className="md:hidden">
-            <motion.div
-              key="backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 bg-background/60 backdrop-blur-sm"
-              onClick={() => setIsMenuOpen(false)}
-            />
-            <motion.aside
-              key="drawer"
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{
-                type: "tween",
-                duration: 0.3,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="fixed inset-y-0 left-0 z-50 flex w-[18rem] max-w-[82vw] flex-col border-r border-border bg-card p-6 shadow-soft-lg"
+      </div>
+      <dialog
+        ref={drawer}
+        id="menu"
+        aria-label="Navigation"
+        onClose={() => setOpen(false)}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const items =
+            event.currentTarget.querySelectorAll<HTMLElement>("a,button");
+          const first = items[0],
+            last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          }
+          if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="drawer-inner">
+          <div className="pair">
+            <strong>{siteConfig.name}</strong>
+            <button
+              className="icon"
+              aria-label="Close menu"
+              onClick={() => drawer.current?.close()}
             >
-              <div className="flex items-center justify-between">
-                <Link
-                  href="/"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center"
-                >
-                  <span className="font-semibold tracking-tight">
-                    Yanzhen Chen
-                  </span>
-                </Link>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsMenuOpen(false)}
-                  aria-label="Close menu"
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-              </div>
-
-              <nav className="mt-8 flex flex-col gap-1">
-                {navItems.map(({ id, label, icon: Icon }) => (
-                  <Link
-                    key={id}
-                    href={`#${id}`}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                  >
-                    <Icon className="h-5 w-5 text-muted-foreground" />
-                    {label}
-                  </Link>
-                ))}
-                <Link
-                  href="/blog"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                >
-                  <PenLine className="h-5 w-5 text-muted-foreground" />
-                  Blog
-                </Link>
-              </nav>
-
-              <div className="mt-auto flex flex-col gap-4 pt-6">
-                <Button variant="brand" className="w-full" asChild>
-                  <a href="/resume.pdf" target="_blank" rel="noreferrer">
-                    <FileText className="h-4 w-4" />
-                    Resume
-                  </a>
-                </Button>
-                <div className="flex items-center gap-1">
-                  {socials.map(({ href, label, icon: Icon }) => (
-                    <Button key={label} variant="ghost" size="icon" asChild>
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={label}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </a>
-                    </Button>
-                  ))}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  © {new Date().getFullYear()} Yanzhen Chen
-                </p>
-              </div>
-            </motion.aside>
+              <X />
+            </button>
           </div>
-        )}
-      </AnimatePresence>
-    </MotionConfig>
+          <nav aria-label="Mobile">
+            {nav(menuLinks)}
+            <Link href="/projects" onClick={() => drawer.current?.close()}>
+              Project archive
+            </Link>
+          </nav>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="button"
+            onClick={() => drawer.current?.close()}
+          >
+            <FileText /> Résumé
+          </a>
+        </div>
+      </dialog>
+    </header>
   );
 }

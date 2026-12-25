@@ -1,29 +1,33 @@
-import Header from "./components/Header";
 import Home from "./components/Home";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import Education from "./components/Education";
 import Experience from "./components/Experience";
+import Projects from "./components/Projects";
 import Leadership from "./components/Leadership";
+import Education from "./components/Education";
 import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import { siteConfig } from "@/lib/site";
 
 export default function Portfolio() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-background text-foreground">
-      <Header />
-      <main className="flex-1">
-        <Home />
-        <About />
-        <Projects />
-        <Skills />
-        <Education />
-        <Experience />
-        <Leadership />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: siteConfig.name,
+            url: siteConfig.url,
+            image: siteConfig.url + "/YanzhenSquare.webp",
+            sameAs: [siteConfig.github, siteConfig.linkedin],
+          }),
+        }}
+      />
+      <Home />
+      <Experience />
+      <Projects />
+      <Leadership />
+      <Education />
+      <Contact />
+    </>
   );
 }
