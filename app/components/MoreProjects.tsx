@@ -14,8 +14,7 @@ type MoreProjectsProps = {
 
 /**
  * The non-featured projects, collapsed behind a toggle. The cards are always
- * in the server HTML (just `hidden`), so they stay crawlable and work without JS
- * once expanded.
+ * in the server HTML (just hidden), so they stay crawlable.
  */
 export default function MoreProjects({ projects }: MoreProjectsProps) {
   const [open, setOpen] = useState(false);
@@ -46,7 +45,12 @@ export default function MoreProjects({ projects }: MoreProjectsProps) {
       <div
         id={panelId}
         hidden={!open}
-        className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        // The `hidden` attribute alone loses to Tailwind's `grid` (display:
+        // grid), so toggle the display class too.
+        className={cn(
+          "mt-10 gap-6 sm:grid-cols-2 lg:grid-cols-3",
+          open ? "grid" : "hidden"
+        )}
       >
         {projects.map((project, index) => (
           <ProjectCard

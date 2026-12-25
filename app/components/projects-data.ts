@@ -274,10 +274,6 @@ export const hiddenProjectTitles = new Set<string>([
   "Job Application Helper",
   "Graphing Calculator",
   "Exam Timer",
-  "Pokedex Web App",
-  "Todo List",
-  "Grade Calculator",
-  "Guess Who Game",
 ]);
 
 export function ensureHttps(url: string): string {
