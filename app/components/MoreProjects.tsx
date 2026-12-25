@@ -12,11 +12,7 @@ type MoreProjectsProps = {
   projects: Project[];
 };
 
-/**
- * The non-featured projects, collapsed behind a toggle. The cards are always
- * in the server HTML (just `hidden`), so they stay crawlable and work without JS
- * once expanded.
- */
+// Keep all project cards in the server HTML, even when collapsed.
 export default function MoreProjects({ projects }: MoreProjectsProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -43,18 +39,17 @@ export default function MoreProjects({ projects }: MoreProjectsProps) {
         </Button>
       </div>
 
-      <div
-        id={panelId}
-        hidden={!open}
-        className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            delay={(index % 3) * 0.08}
-          />
-        ))}
+      {/* Keep display: grid off the element that owns the hidden attribute. */}
+      <div id={panelId} hidden={!open} className="mt-10">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              delay={(index % 3) * 0.08}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
