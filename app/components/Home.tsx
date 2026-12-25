@@ -43,7 +43,7 @@ export default function Home() {
                 aria-hidden
                 className="h-2 w-2 flex-none rounded-full bg-success"
               />
-              Seeking Summer 2027 Internship/Co-op Opportunities
+              Building TorontoGuessr, NovaOS, and ChenDB
             </span>
           </div>
 
