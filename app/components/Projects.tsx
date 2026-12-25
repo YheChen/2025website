@@ -1,12 +1,12 @@
-import { Github } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Github } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import ProjectCard from "./ProjectCard";
-import MoreProjects from "./MoreProjects";
-import { featuredProjects, moreProjects } from "./projects-data";
+import { allProjects, featuredProjects } from "./projects-data";
 
 export default function Projects() {
   return (
@@ -31,9 +31,16 @@ export default function Projects() {
         ))}
       </div>
 
-      <MoreProjects projects={moreProjects} />
-
-      <Reveal delay={0.1} className="mt-10 flex justify-center">
+      <Reveal
+        delay={0.1}
+        className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
+        <Button variant="outline" size="lg" asChild>
+          <Link href="/projects">
+            See all {allProjects.length} projects
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
         <Button variant="ghost" size="lg" asChild>
           <a href="https://github.com/YheChen" target="_blank" rel="noreferrer">
             View all on GitHub
