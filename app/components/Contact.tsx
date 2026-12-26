@@ -61,7 +61,7 @@ export default function Contact() {
       <SectionHeading
         index="07"
         label="Contact"
-        title="Let's build something together."
+        title="Contact info"
         description="Have an opportunity, a project, or just want to say hello? Drop me a message and I'll get back to you as soon as I can."
       />
 

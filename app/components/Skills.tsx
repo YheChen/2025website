@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { cn } from "@/lib/utils";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
@@ -93,6 +94,12 @@ const skillIconOverrides: Record<string, string> = {
   OpenCV: "opencv.svg",
 };
 
+/** Lighter logos shown in dark mode, for marks too dark to read there. */
+const darkSkillIcons: Record<string, string> = {
+  "Next.js": "nextjs-dark.svg",
+  Pandas: "pandas-dark.svg",
+};
+
 function logoFor(label: string): string {
   const fileName =
     skillIconOverrides[label] ||
@@ -132,9 +139,22 @@ export default function Skills() {
                         alt={label}
                         width={24}
                         height={24}
-                        className="h-6 w-6 object-contain opacity-80 grayscale"
+                        className={cn(
+                          "h-6 w-6 object-contain",
+                          darkSkillIcons[label] && "dark:hidden"
+                        )}
                         draggable={false}
                       />
+                      {darkSkillIcons[label] && (
+                        <Image
+                          src={`/skills/${darkSkillIcons[label]}`}
+                          alt={label}
+                          width={24}
+                          height={24}
+                          className="hidden h-6 w-6 object-contain dark:block"
+                          draggable={false}
+                        />
+                      )}
                     </span>
                     <span className="text-sm font-medium text-foreground">
                       {short || label}
