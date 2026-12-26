@@ -132,7 +132,7 @@ export default function Skills() {
                         alt={label}
                         width={24}
                         height={24}
-                        className="h-6 w-6 object-contain opacity-80 grayscale"
+                        className="h-6 w-6 object-contain"
                         draggable={false}
                       />
                     </span>
