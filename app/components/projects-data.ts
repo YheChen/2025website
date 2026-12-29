@@ -60,6 +60,45 @@ export const projects: Project[] = [
     demo: "https://c-memory-viz.vercel.app",
   },
   {
+    title: "Pokémon Daily Battle",
+    description:
+      "Browser battle game running the real Pokémon Showdown engine, with a daily challenge, 23 trainers, a boss rush, and offline play.",
+    tech: ["Next.js", "TypeScript", "React", "Web Workers", "Playwright"],
+    imgAlt: "Pokémon Daily Battle battle screen",
+    imgSrc: "/projects/PokemonDailyBattleThumbnail.webp",
+    github: "https://github.com/YheChen/PokemonDailyBattle",
+    demo: "https://pokemon-daily-battle.vercel.app",
+  },
+  {
+    title: "ascii-bouquet",
+    description:
+      "Build a 3D bouquet out of text characters, write a letter, and send both as a single link, with no account or database needed.",
+    tech: ["Next.js", "TypeScript", "React", "WebGL"],
+    imgAlt: "ascii-bouquet flower builder",
+    imgSrc: "/projects/AsciiBouquetThumbnail.webp",
+    github: "https://github.com/YheChen/FlowerArt",
+    demo: "https://flowers.yanzhenchen.ca",
+  },
+  {
+    title: "SpatialDebugger",
+    description:
+      "Meta Quest 3 prototype built at Hack the North 2026: point at an object, pinch, and a local AI model pins its name in English, French, and Spanish to that spot in the room.",
+    tech: ["Unity", "C#", "Meta XR SDK", "Ollama", "FastAPI"],
+    imgAlt: "SpatialDebugger concept art of labels pinned to a chair and a laptop",
+    imgSrc: "/projects/SpatialDebuggerThumbnail.webp",
+    github: "https://github.com/YheChen/SpatialDebugger",
+  },
+  {
+    title: "BackgroundRemover",
+    description:
+      "Background remover that runs entirely in the browser, with alpha matting and color cleanup for realistic hair and soft edges. Images never leave the device.",
+    tech: ["TypeScript", "Vite", "ONNX Runtime", "WebGPU", "Python"],
+    imgAlt: "BackgroundRemover before and after on a photo of a cat",
+    imgSrc: "/projects/BackgroundRemoverThumbnail.webp",
+    github: "https://github.com/YheChen/BackgroundRemover",
+    demo: "https://background-remover-chen.vercel.app",
+  },
+  {
     title: "LeetCord",
     description:
       "Discord bot for LeetCode communities with linking, daily tracking, streaks, and leaderboards.",
@@ -76,6 +115,15 @@ export const projects: Project[] = [
     imgAlt: "Job Bot",
     imgSrc: "/projects/placeholder-project.svg",
     github: "https://github.com/YheChen/Job-Bot",
+  },
+  {
+    title: "ML Inference Service",
+    description:
+      "Model-serving API focused on latency engineering: micro-batching, bounded queues, load shedding, hard timeouts, and Prometheus metrics, at 14 ms p95 in load tests.",
+    tech: ["Python", "FastAPI", "scikit-learn", "Prometheus", "Docker"],
+    imgAlt: "ML Inference Service request flow and latency numbers",
+    imgSrc: "/projects/MLInferenceThumbnail.webp",
+    github: "https://github.com/YheChen/MLInference",
   },
   {
     title: "PokéScale",
