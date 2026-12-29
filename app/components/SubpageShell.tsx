@@ -20,22 +20,33 @@ export default function SubpageShell({
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="focus-ring rounded-sm text-base font-semibold tracking-tight"
+            className="focus-ring whitespace-nowrap rounded-sm text-base font-semibold tracking-tight"
             aria-label="Yanzhen Chen, home"
           >
             Yanzhen Chen
           </Link>
-          <nav className="flex items-center gap-1">
-            <Button variant="ghost" size="sm" asChild>
+          <nav className="flex items-center sm:gap-1">
+            {/* On phones the name on the left is the home link, so the rest fits. */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="hidden sm:inline-flex"
+              asChild
+            >
               <Link href="/">Home</Link>
             </Button>
-            <Button variant="ghost" size="sm" asChild>
+            <Button variant="ghost" size="sm" className="px-2 sm:px-4" asChild>
               <Link href="/projects">Projects</Link>
             </Button>
-            <Button variant="ghost" size="sm" asChild>
+            <Button variant="ghost" size="sm" className="px-2 sm:px-4" asChild>
               <Link href="/blog">Blog</Link>
             </Button>
-            <Button variant="ghost" size="icon" asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="w-8 sm:w-10"
+              asChild
+            >
               <a
                 href={siteConfig.github}
                 target="_blank"
@@ -45,7 +56,12 @@ export default function SubpageShell({
                 <Github className="h-5 w-5" />
               </a>
             </Button>
-            <Button variant="ghost" size="icon" asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="w-8 sm:w-10"
+              asChild
+            >
               <a
                 href={siteConfig.linkedin}
                 target="_blank"
