@@ -1,7 +1,7 @@
 import Header from "./components/Header";
 import Home from "./components/Home";
 import About from "./components/About";
-import Projects from "./components/Projects";
+import FeaturedProjects from "./components/FeaturedProjects";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
@@ -16,7 +16,7 @@ export default function Portfolio() {
       <main className="flex-1">
         <Home />
         <About />
-        <Projects />
+        <FeaturedProjects />
         <Skills />
         <Education />
         <Experience />

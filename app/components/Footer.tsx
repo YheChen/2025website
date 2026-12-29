@@ -4,11 +4,11 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 
 const footerNav = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+  { href: "#about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
 ];
 
 const socials = [
@@ -39,10 +39,10 @@ export default function Footer() {
 
           <nav className="flex flex-col gap-3">
             <span className="eyebrow">Navigate</span>
-            {footerNav.map(({ id, label }) => (
+            {footerNav.map(({ href, label }) => (
               <Link
-                key={id}
-                href={`#${id}`}
+                key={href}
+                href={href}
                 className="focus-ring rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {label}

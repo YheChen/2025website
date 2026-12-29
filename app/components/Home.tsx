@@ -74,7 +74,7 @@ export default function Home() {
               <Link href="#contact">Contact me</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link href="#projects">View projects</Link>
+              <Link href="/projects">View projects</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <a href="/resume.pdf" target="_blank" rel="noreferrer">
