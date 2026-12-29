@@ -70,12 +70,12 @@ export default function Header() {
               className="focus-ring flex items-center rounded-sm"
               aria-label="Yanzhen Chen, home"
             >
-              <span className="text-base font-semibold tracking-tight">
+              <span className="whitespace-nowrap text-base font-semibold tracking-tight">
                 Yanzhen Chen
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-1 md:flex">
+            <nav className="hidden items-center gap-1 lg:flex">
               {navItems.map(({ id, label, href }) => {
                 const isActive = activeSection === id;
                 return (
@@ -149,7 +149,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="lg:hidden"
               onClick={() => setIsMenuOpen(true)}
               aria-label="Open menu"
             >
@@ -162,7 +162,7 @@ export default function Header() {
       {/* Mobile drawer */}
       <AnimatePresence>
         {isMenuOpen && (
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
