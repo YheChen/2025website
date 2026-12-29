@@ -284,7 +284,7 @@ export const visibleProjects = projects.filter(
   (project) => !hiddenProjectTitles.has(project.title)
 );
 
-/** Shown up front in the Projects section, in this order. */
+/** Shown up front in the Featured projects section, in this order. */
 export const featuredProjectTitles = [
   "TorontoGuessr",
   "NovaOS",

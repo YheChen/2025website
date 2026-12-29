@@ -16,20 +16,35 @@ import {
   Menu,
   X,
   PenLine,
+  type LucideIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 
-const navItems = [
+/**
+ * `id` is the homepage section that highlights the item while it is in view.
+ * Items scroll to that section unless they set `href`.
+ */
+const navItems: {
+  id: string;
+  label: string;
+  icon: LucideIcon;
+  href?: string;
+}[] = [
   { id: "about", label: "About", icon: User },
-  { id: "projects", label: "Projects", icon: FolderKanban },
+  {
+    id: "featured",
+    label: "Projects",
+    icon: FolderKanban,
+    href: "/projects",
+  },
   { id: "skills", label: "Skills", icon: Code2 },
   { id: "education", label: "Education", icon: GraduationCap },
   { id: "experience", label: "Experience", icon: Briefcase },
   { id: "contact", label: "Contact", icon: Mail },
-] as const;
+];
 
 const socials = [
   { href: "https://github.com/YheChen", label: "GitHub", icon: Github },
@@ -61,12 +76,12 @@ export default function Header() {
             </Link>
 
             <nav className="hidden items-center gap-1 md:flex">
-              {navItems.map(({ id, label }) => {
+              {navItems.map(({ id, label, href }) => {
                 const isActive = activeSection === id;
                 return (
                   <Link
                     key={id}
-                    href={`#${id}`}
+                    href={href ?? `#${id}`}
                     className={cn(
                       "focus-ring relative isolate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                       isActive
@@ -190,10 +205,10 @@ export default function Header() {
               </div>
 
               <nav className="mt-8 flex flex-col gap-1">
-                {navItems.map(({ id, label, icon: Icon }) => (
+                {navItems.map(({ id, label, icon: Icon, href }) => (
                   <Link
                     key={id}
-                    href={`#${id}`}
+                    href={href ?? `#${id}`}
                     onClick={() => setIsMenuOpen(false)}
                     className="focus-ring flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
