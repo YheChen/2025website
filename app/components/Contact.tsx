@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentType } from "react";
+import { Fragment, type ComponentType } from "react";
 import Link from "next/link";
 import { Mail, Github, Linkedin, MapPin, CheckCircle2, Send } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
@@ -172,8 +172,18 @@ export default function Contact() {
                         <span className="text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">
                           {label}
                         </span>
-                        <span className="text-sm font-medium text-foreground">
-                          {value}
+                        <span className="text-sm font-medium text-foreground [overflow-wrap:anywhere]">
+                          {/* On narrow phones, wrap long links after a slash. */}
+                          {value.split("/").map((part, i) => (
+                            <Fragment key={i}>
+                              {i > 0 && (
+                                <>
+                                  /<wbr />
+                                </>
+                              )}
+                              {part}
+                            </Fragment>
+                          ))}
                         </span>
                       </span>
                     </>
